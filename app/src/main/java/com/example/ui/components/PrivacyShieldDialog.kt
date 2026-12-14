@@ -89,13 +89,13 @@ fun PrivacyShieldDialog(
 
                 Column {
                     Text(
-                        text = "Privacy Shield",
+                        text = "隐私防护",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = if (isShieldActiveOnCurrentSite) "Protections active" else "Protections paused",
+                        text = if (isShieldActiveOnCurrentSite) "防护已启用" else "防护已暂停",
                         fontSize = 13.sp,
                         color = if (isShieldActiveOnCurrentSite) Color(0xFF10B981) else MaterialTheme.colorScheme.error
                     )
@@ -128,7 +128,7 @@ fun PrivacyShieldDialog(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Block Trackers & Ads on this site",
+                                    text = "拦截此网站的广告与跟踪器",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -169,7 +169,7 @@ fun PrivacyShieldDialog(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Blocked on Page",
+                            text = "本页已拦截",
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -189,7 +189,7 @@ fun PrivacyShieldDialog(
                             color = Color(0xFF10B981)
                         )
                         Text(
-                            text = "Total Blocked (All-time)",
+                            text = "累计拦截总数",
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -217,7 +217,7 @@ fun PrivacyShieldDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Trackers",
+                            text = "跟踪器",
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -281,7 +281,7 @@ fun PrivacyShieldDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Global Ad & Tracker Blocker",
+                            text = "全局广告与跟踪器拦截",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -355,7 +355,7 @@ fun PrivacyShieldDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Cookie Banner Auto-Decliner",
+                                text = "自动拒绝 Cookie 弹窗",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -394,7 +394,7 @@ fun PrivacyShieldDialog(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Reset All-Time Stats",
+                        text = "重置累计统计",
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
