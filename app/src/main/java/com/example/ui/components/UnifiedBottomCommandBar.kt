@@ -342,7 +342,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.ContentPasteGo,
-                                        contentDescription = "Paste & Go",
+                                        contentDescription = "粘贴并打开",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -350,7 +350,7 @@ fun UnifiedBottomCommandBar(
                                     Text(
                                         text = buildAnnotatedString {
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
-                                            append(if (clipIsUrl) "Paste & Go: " else "Paste & Search: ")
+                                            append(if (clipIsUrl) "粘贴并打开：" else "粘贴并搜索：")
                                             pop()
                                             append(effectiveClip.take(72))
                                         },
@@ -390,7 +390,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.FlashOn,
-                                        contentDescription = "Bang Shortcut",
+                                        contentDescription = "快捷搜索",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -441,7 +441,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Public,
-                                        contentDescription = "Open URL",
+                                        contentDescription = "打开网址",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -488,7 +488,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = "搜索",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -636,7 +636,7 @@ fun UnifiedBottomCommandBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.NorthWest,
-                                        contentDescription = "Insert query into search",
+                                        contentDescription = "将搜索词插入搜索框",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                         modifier = Modifier.size(14.dp)
                                     )
@@ -707,7 +707,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Close search",
+                                contentDescription = "关闭搜索",
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -730,7 +730,7 @@ fun UnifiedBottomCommandBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Search,
-                                    contentDescription = "Search",
+                                    contentDescription = "搜索",
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -756,7 +756,7 @@ fun UnifiedBottomCommandBar(
                                     decorationBox = { innerTextField ->
                                         if (inputText.text.isEmpty()) {
                                             Text(
-                                                text = "Search or type URL",
+                                                text = "搜索或输入网址",
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                                 fontSize = 14.sp,
                                                 maxLines = 1
@@ -790,7 +790,7 @@ fun UnifiedBottomCommandBar(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Clear,
-                                            contentDescription = "Clear",
+                                            contentDescription = "清除",
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(16.dp)
                                         )
@@ -804,7 +804,7 @@ fun UnifiedBottomCommandBar(
                                     ) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                            contentDescription = "Go",
+                                            contentDescription = "前往",
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -832,7 +832,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
+                                contentDescription = "后退",
                                 tint = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
                                 modifier = Modifier.size(19.dp)
                             )
@@ -851,7 +851,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Forward",
+                                contentDescription = "前进",
                                 tint = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
                                 modifier = Modifier.size(19.dp)
                             )
@@ -870,7 +870,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Home,
-                                contentDescription = "Home",
+                                contentDescription = "主页",
                                 tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -936,7 +936,7 @@ fun UnifiedBottomCommandBar(
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
                                                 imageVector = if (activeTab?.isSecure == true) Icons.Default.Lock else Icons.Default.LockOpen,
-                                                contentDescription = if (activeTab?.isSecure == true) "Secure HTTPS" else "Insecure HTTP",
+                                                contentDescription = if (activeTab?.isSecure == true) "安全连接（HTTPS）" else "不安全连接（HTTP）",
                                                 tint = if (activeTab?.isSecure == true) Color(0xFF10B981) else Color(0xFFEF4444),
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -955,7 +955,7 @@ fun UnifiedBottomCommandBar(
                                 } else {
                                     Icon(
                                         imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
+                                        contentDescription = "搜索",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                         modifier = Modifier.size(15.dp)
                                     )
@@ -966,7 +966,7 @@ fun UnifiedBottomCommandBar(
                                 val displayText = remember(activeTab?.url, activeTab?.title) {
                                     val url = activeTab?.url ?: ""
                                     if (url.isBlank() || url == "about:blank") {
-                                        "Search or type URL"
+                                        "搜索或输入网址"
                                     } else {
                                         try {
                                             val uri = android.net.Uri.parse(url)
@@ -996,7 +996,7 @@ fun UnifiedBottomCommandBar(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Close,
-                                                contentDescription = "Stop",
+                                                contentDescription = "停止",
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -1008,7 +1008,7 @@ fun UnifiedBottomCommandBar(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Refresh,
-                                                contentDescription = "Reload",
+                                                contentDescription = "刷新",
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -1076,7 +1076,7 @@ fun UnifiedBottomCommandBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.MoreVert,
-                                contentDescription = "Menu",
+                                contentDescription = "菜单",
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
