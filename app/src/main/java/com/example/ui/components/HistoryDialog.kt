@@ -68,14 +68,14 @@ fun HistoryScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = "返回浏览器",
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Browsing History",
+                                text = "浏览历史",
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -92,7 +92,7 @@ fun HistoryScreen(
                                 onClick = { showClearConfirmation = true },
                                 modifier = Modifier.testTag("clear_history_button")
                             ) {
-                                Text("Clear All", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+                                Text("全部清除", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
                             }
                         }
                     }
@@ -101,11 +101,11 @@ fun HistoryScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search history...", fontSize = 13.sp) },
+                        placeholder = { Text("搜索历史记录…", fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = "搜索",
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -114,7 +114,7 @@ fun HistoryScreen(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
+                                        contentDescription = "清除",
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -153,7 +153,7 @@ fun HistoryScreen(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = if (searchQuery.isBlank()) "No browsing history in this profile" else "No matching history entries",
+                        text = if (searchQuery.isBlank()) "此配置文件中还没有浏览记录" else "没有找到匹配的历史记录",
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -241,7 +241,7 @@ fun HistoryScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Close,
-                                    contentDescription = "Delete entry",
+                                    contentDescription = "删除记录",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -256,8 +256,8 @@ fun HistoryScreen(
     if (showClearConfirmation) {
         AlertDialog(
             onDismissRequest = { showClearConfirmation = false },
-            title = { Text("Clear History?", fontWeight = FontWeight.Bold) },
-            text = { Text("This will permanently clear all browsing history in the $profileName profile.") },
+            title = { Text("清除历史记录？", fontWeight = FontWeight.Bold) },
+            text = { Text("这将永久清除配置文件“$profileName”中的所有浏览记录。") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -266,12 +266,12 @@ fun HistoryScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Clear All")
+                    Text("全部清除")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearConfirmation = false }) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         )
