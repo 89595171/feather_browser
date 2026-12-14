@@ -76,7 +76,7 @@ fun BrowserMenuSheet(
             ) {
                 QuickMenuActionButton(
                     icon = Icons.Default.Add,
-                    label = "New Tab",
+                    label = "新建标签页",
                     onClick = {
                         onDismiss()
                         onNewTab()
@@ -84,7 +84,7 @@ fun BrowserMenuSheet(
                 )
                 QuickMenuActionButton(
                     icon = Icons.Default.VpnKey,
-                    label = if (isPrivateMode) "Leave Private" else "Private Tab",
+                    label = if (isPrivateMode) "退出无痕模式" else "无痕标签页",
                     tint = if (isPrivateMode) Color(0xFF9333EA) else MaterialTheme.colorScheme.onSurface,
                     onClick = {
                         onDismiss()
@@ -94,7 +94,7 @@ fun BrowserMenuSheet(
                 if (hasActiveUrl) {
                     QuickMenuActionButton(
                         icon = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                        label = if (isBookmarked) "Saved" else "Bookmark",
+                        label = if (isBookmarked) "已收藏" else "收藏",
                         tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurface,
                         onClick = {
                             onDismiss()
@@ -105,7 +105,7 @@ fun BrowserMenuSheet(
                 if (hasActiveUrl) {
                     QuickMenuActionButton(
                         icon = Icons.Default.DesktopWindows,
-                        label = if (isDesktopMode) "Mobile Site" else "Desktop Site",
+                        label = if (isDesktopMode) "移动版网站" else "桌面版网站",
                         tint = if (isDesktopMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         onClick = {
                             onDismiss()
@@ -198,7 +198,7 @@ fun BrowserMenuSheet(
             if (canReopenClosedTab && onReopenClosedTab != null) {
                 MenuItemRow(
                     icon = Icons.Default.Restore,
-                    title = "Reopen Closed Tab",
+                    title = "重新打开已关闭的标签页",
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = {
                         onDismiss()
@@ -211,7 +211,7 @@ fun BrowserMenuSheet(
             // List Items
             MenuItemRow(
                 icon = Icons.Default.AccountCircle,
-                title = "Switch Profile",
+                title = "切换配置文件",
                 onClick = {
                     onDismiss()
                     onOpenProfiles()
@@ -220,7 +220,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Shield,
-                title = "Privacy Shield",
+                title = "隐私防护",
                 tint = MaterialTheme.colorScheme.primary,
                 onClick = {
                     onDismiss()
@@ -230,7 +230,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Bookmarks,
-                title = "Bookmarks",
+                title = "书签",
                 onClick = {
                     onDismiss()
                     onOpenBookmarks()
@@ -239,7 +239,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.History,
-                title = "History",
+                title = "历史记录",
                 onClick = {
                     onDismiss()
                     onOpenHistory()
@@ -248,7 +248,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Download,
-                title = "Downloads",
+                title = "下载",
                 onClick = {
                     onDismiss()
                     onOpenDownloads()
@@ -264,7 +264,7 @@ fun BrowserMenuSheet(
                 if (onOpenReaderMode != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.ChromeReaderMode,
-                        title = "Reader Mode",
+                        title = "阅读模式",
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = {
                             onDismiss()
@@ -275,7 +275,7 @@ fun BrowserMenuSheet(
 
                 MenuItemRow(
                     icon = Icons.Default.Search,
-                    title = "Find in Page",
+                    title = "页内查找",
                     onClick = {
                         onDismiss()
                         onStartFindInPage()
@@ -285,7 +285,7 @@ fun BrowserMenuSheet(
                 if (onSharePage != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.Share,
-                        title = "Share Page",
+                        title = "分享页面",
                         onClick = {
                             onDismiss()
                             onSharePage()
@@ -297,7 +297,7 @@ fun BrowserMenuSheet(
                 if (onShowQrCode != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.QrCode2,
-                        title = "QR Code for Page",
+                        title = "页面二维码",
                         onClick = {
                             onDismiss()
                             onShowQrCode()
@@ -309,7 +309,7 @@ fun BrowserMenuSheet(
                 if (onPrintPage != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.Print,
-                        title = "Print / Save as PDF",
+                        title = "打印 / 保存为 PDF",
                         onClick = {
                             onDismiss()
                             onPrintPage()
@@ -321,7 +321,7 @@ fun BrowserMenuSheet(
                 if (onSaveOfflinePage != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.DownloadForOffline,
-                        title = "Save Page Offline (.mht)",
+                        title = "离线保存页面（.mht）",
                         onClick = {
                             onDismiss()
                             onSaveOfflinePage()
@@ -333,7 +333,7 @@ fun BrowserMenuSheet(
                 if (onAddToHomeScreen != null) {
                     MenuItemRow(
                         icon = Icons.Outlined.AddToHomeScreen,
-                        title = "Add to Home Screen",
+                        title = "添加到主屏幕",
                         onClick = {
                             onDismiss()
                             onAddToHomeScreen()
@@ -350,7 +350,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.DeleteOutline,
-                title = "Clear Browsing Data",
+                title = "清除浏览数据",
                 onClick = {
                     onDismiss()
                     onOpenClearData()
@@ -359,7 +359,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.Settings,
-                title = "Settings",
+                title = "设置",
                 onClick = {
                     onDismiss()
                     onOpenSettings()
@@ -373,7 +373,7 @@ fun BrowserMenuSheet(
 
             MenuItemRow(
                 icon = Icons.Default.ExitToApp,
-                title = "Exit Browser",
+                title = "退出浏览器",
                 tint = MaterialTheme.colorScheme.error,
                 onClick = {
                     onDismiss()
