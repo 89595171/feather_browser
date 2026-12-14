@@ -94,7 +94,7 @@ fun ProfileManagerDialog(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("New", fontSize = 13.sp)
+                    Text("新建", fontSize = 13.sp)
                 }
             }
 
@@ -303,7 +303,7 @@ fun ProfileManagerDialog(
     if (profileToDelete != null) {
         AlertDialog(
             onDismissRequest = { profileToDelete = null },
-            title = { Text("Delete Profile?") },
+            title = { Text("删除配置文件？") },
             text = {
                 Text(
                     if (isolationSupported) {
@@ -321,12 +321,12 @@ fun ProfileManagerDialog(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Delete Data & Profile")
+                    Text("删除数据和配置文件")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { profileToDelete = null }) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         )
@@ -384,7 +384,7 @@ fun EditProfileFingerprintDialog(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Edit Profile", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text("编辑配置文件", fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
         },
         text = {
@@ -401,7 +401,7 @@ fun EditProfileFingerprintDialog(
                             displayName = it.replace("\\s+".toRegex(), " ")
                         }
                     },
-                    label = { Text("Profile Name") },
+                    label = { Text("配置文件名称") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -412,8 +412,8 @@ fun EditProfileFingerprintDialog(
                 OutlinedTextField(
                     value = customUserAgent,
                     onValueChange = { if (it.length <= 512) customUserAgent = it },
-                    label = { Text("Custom User-Agent (optional)") },
-                    placeholder = { Text("Leave empty to use the preset") },
+                    label = { Text("自定义 User-Agent（可选）") },
+                    placeholder = { Text("留空则使用预设值") },
                     minLines = 2,
                     maxLines = 3,
                     shape = RoundedCornerShape(12.dp),
@@ -428,7 +428,7 @@ fun EditProfileFingerprintDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Privacy defaults", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text("默认隐私设置", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "These apply to this profile's tabs and can also be changed from Settings.",
                     fontSize = 10.5.sp,
@@ -441,7 +441,7 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Ad blocking", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("广告拦截", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Block ads and trackers in this profile",
                             fontSize = 10.5.sp,
@@ -459,7 +459,7 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Block third-party cookies", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("拦截第三方 Cookie", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Stop cross-site cookie tracking",
                             fontSize = 10.5.sp,
@@ -477,7 +477,7 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Background playback", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("后台播放", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Keep audio/video playing when this tab is hidden",
                             fontSize = 10.5.sp,
@@ -495,7 +495,7 @@ fun EditProfileFingerprintDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("WebRTC IP leak shield", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text("WebRTC IP 泄漏防护", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Block STUN local/public IP discovery across WebRTC peer connections",
                             fontSize = 10.5.sp,
@@ -514,7 +514,7 @@ fun EditProfileFingerprintDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Lock profile with Device PIN / Biometric", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                            Text("使用设备 PIN 码 / 生物识别锁定配置文件", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                             Text(
                                 if (isDeviceSecure) {
                                     "Require Android screen lock credential before opening this profile"
@@ -538,7 +538,7 @@ fun EditProfileFingerprintDialog(
                 OutlinedTextField(
                     value = proxyUrl,
                     onValueChange = { if (it.length <= 256) proxyUrl = it },
-                    label = { Text("Per-Profile Proxy (optional)") },
+                    label = { Text("配置文件专属代理（可选）") },
                     placeholder = { Text("socks5://127.0.0.1:9050 or http://host:8080") },
                     singleLine = true,
                     isError = !isProxyValid,
@@ -566,12 +566,12 @@ fun EditProfileFingerprintDialog(
                 ) {
                     AssistChip(
                         onClick = { proxyUrl = "socks5://127.0.0.1:9050" },
-                        label = { Text("Orbot / Tor (9050)", fontSize = 11.sp) }
+                        label = { Text("Orbot / Tor（9050）", fontSize = 11.sp) }
                     )
                     if (proxyUrl.isNotBlank()) {
                         AssistChip(
                             onClick = { proxyUrl = "" },
-                            label = { Text("Direct", fontSize = 11.sp) }
+                            label = { Text("直连", fontSize = 11.sp) }
                         )
                     }
                 }
@@ -592,7 +592,7 @@ fun EditProfileFingerprintDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Isolated Hardware Seed",
+                                text = "独立硬件指纹种子",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -616,14 +616,14 @@ fun EditProfileFingerprintDialog(
                                 modifier = Modifier.size(15.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Rotate", fontSize = 11.5.sp)
+                            Text("轮换", fontSize = 11.5.sp)
                         }
                     }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Browser fingerprint & identity", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text("浏览器指纹与身份", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "Choose the device identity presented to websites for this profile.",
                     fontSize = 10.5.sp,
@@ -699,7 +699,7 @@ fun EditProfileFingerprintDialog(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Clear cookies & site data for this profile")
+                        Text("清除此配置文件的 Cookie 和网站数据")
                     }
                 }
             }
@@ -724,12 +724,12 @@ fun EditProfileFingerprintDialog(
                 },
                 enabled = displayName.isNotBlank() && isProxyValid
             ) {
-                Text("Save Profile")
+                Text("保存配置文件")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
@@ -737,7 +737,7 @@ fun EditProfileFingerprintDialog(
     if (showClearConfirm && onClearData != null) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
-            title = { Text("Clear site data?") },
+            title = { Text("清除网站数据？") },
             text = {
                 Text(
                     "This removes cookies and site storage for '${profile.displayName}'. " +
@@ -752,12 +752,12 @@ fun EditProfileFingerprintDialog(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Clear data")
+                    Text("清除数据")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearConfirm = false }) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         )
@@ -797,7 +797,7 @@ fun CreateProfileDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Create New Profile") },
+        title = { Text("创建新配置文件") },
         text = {
             Column(
                 modifier = Modifier
@@ -812,7 +812,7 @@ fun CreateProfileDialog(
                             profileName = it.replace("\\s+".toRegex(), " ")
                         }
                     },
-                    label = { Text("Profile Name") },
+                    label = { Text("配置文件名称") },
                     placeholder = { Text("e.g., Dev, Travel, Banking") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
@@ -828,7 +828,7 @@ fun CreateProfileDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Profile Icon", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text("配置文件图标", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -857,7 +857,7 @@ fun CreateProfileDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Theme Color", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text("主题颜色", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -888,7 +888,7 @@ fun CreateProfileDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                Text("Browser Fingerprint & Identity", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                Text("浏览器指纹与身份", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Column(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -948,12 +948,12 @@ fun CreateProfileDialog(
                 },
                 enabled = profileName.isNotBlank()
             ) {
-                Text("Create")
+                Text("创建")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
