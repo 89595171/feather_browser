@@ -147,7 +147,7 @@ fun QrCodeDialog(
                         onClick = {
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                             clipboard?.setPrimaryClip(ClipData.newPlainText("URL", url))
-                            Toast.makeText(context, "Link copied to clipboard", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "链接已复制到剪贴板", Toast.LENGTH_SHORT).show()
                         },
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
@@ -160,7 +160,7 @@ fun QrCodeDialog(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Copy", fontSize = 13.sp)
+                        Text("复制", fontSize = 13.sp)
                     }
 
                     FilledTonalButton(
@@ -171,7 +171,7 @@ fun QrCodeDialog(
                                 putExtra(Intent.EXTRA_TEXT, url)
                             }
                             context.startActivity(
-                                Intent.createChooser(shareIntent, "Share link").apply {
+                                Intent.createChooser(shareIntent, "分享链接").apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                             )
@@ -187,14 +187,14 @@ fun QrCodeDialog(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Share", fontSize = 13.sp)
+                        Text("分享", fontSize = 13.sp)
                     }
                 }
             }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Done", fontWeight = FontWeight.SemiBold)
+                Text("完成", fontWeight = FontWeight.SemiBold)
             }
         }
     )
