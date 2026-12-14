@@ -191,7 +191,7 @@ fun ProfileManagerDialog(
                                             Spacer(modifier = Modifier.width(5.dp))
                                             Icon(
                                                 imageVector = Icons.Default.Lock,
-                                                contentDescription = "Protected by Device Lock",
+                                                contentDescription = "受设备锁保护",
                                                 tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(13.dp)
                                             )
@@ -234,7 +234,7 @@ fun ProfileManagerDialog(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Fingerprint,
-                                        contentDescription = "Edit profile, fingerprint, and privacy",
+                                        contentDescription = "编辑配置文件、指纹和隐私设置",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -247,7 +247,7 @@ fun ProfileManagerDialog(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Outlined.Delete,
-                                            contentDescription = "Delete Profile",
+                                            contentDescription = "删除配置文件",
                                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -813,7 +813,7 @@ fun CreateProfileDialog(
                         }
                     },
                     label = { Text("配置文件名称") },
-                    placeholder = { Text("e.g., Dev, Travel, Banking") },
+                    placeholder = { Text("例如：开发、旅行、银行") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     supportingText = {
