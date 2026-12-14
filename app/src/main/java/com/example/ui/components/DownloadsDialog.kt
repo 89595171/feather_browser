@@ -56,14 +56,14 @@ fun DownloadsScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = "返回浏览器",
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Downloads",
+                                text = "下载",
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -100,7 +100,7 @@ fun DownloadsScreen(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "No downloaded files yet",
+                        text = "还没有下载文件",
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -179,12 +179,12 @@ fun DownloadsScreen(
                                     }
                                     Text(
                                         text = when (item.status) {
-                                            "DOWNLOADING" -> "Downloading…"
-                                            "FAILED" -> "Download failed"
+                                            "下载中" -> "正在下载…"
+                                            "失败" -> "下载失败"
                                             else -> timeFormatter.format(Date(item.createdAt))
                                         },
                                         fontSize = 11.5.sp,
-                                        color = if (item.status == "FAILED") {
+                                        color = if (item.status == "失败") {
                                             MaterialTheme.colorScheme.error
                                         } else {
                                             MaterialTheme.colorScheme.onSurfaceVariant
