@@ -81,7 +81,7 @@ fun BookmarksScreen(
                 context.contentResolver.openOutputStream(uri)?.use { os ->
                     os.write(content.toByteArray(Charsets.UTF_8))
                 }
-                Toast.makeText(context, "Exported ${bookmarks.size} bookmarks successfully", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "成功导出 ${bookmarks.size} 个书签", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
                 Toast.makeText(context, "Export failed: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
             }
@@ -99,7 +99,7 @@ fun BookmarksScreen(
                 if (content.isNotBlank()) {
                     onImportBookmarks(content)
                 } else {
-                    Toast.makeText(context, "Selected file is empty", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "所选文件为空", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 Toast.makeText(context, "Import failed: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
@@ -128,14 +128,14 @@ fun BookmarksScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = "返回浏览器",
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Bookmarks",
+                                text = "书签",
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -155,7 +155,7 @@ fun BookmarksScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.FileDownload,
-                                contentDescription = "Import Bookmarks",
+                                contentDescription = "导入书签",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -169,7 +169,7 @@ fun BookmarksScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.FileUpload,
-                                contentDescription = "Export Bookmarks",
+                                contentDescription = "导出书签",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -179,11 +179,11 @@ fun BookmarksScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search bookmarks or folders...", fontSize = 13.sp) },
+                        placeholder = { Text("搜索书签或文件夹…", fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = "搜索",
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -192,7 +192,7 @@ fun BookmarksScreen(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
+                                        contentDescription = "清除",
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -266,9 +266,9 @@ fun BookmarksScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = if (searchQuery.isBlank() && selectedFolder == "All") {
-                            "No bookmarks in this profile yet"
+                            "此配置文件中还没有书签"
                         } else {
-                            "No matching bookmarks"
+                            "没有找到匹配的书签"
                         },
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -370,7 +370,7 @@ fun BookmarksScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.Edit,
-                                        contentDescription = "Edit bookmark",
+                                        contentDescription = "编辑书签",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(17.dp)
                                     )
@@ -383,7 +383,7 @@ fun BookmarksScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Delete bookmark",
+                                    contentDescription = "删除书签",
                                     tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -422,7 +422,7 @@ private fun EditBookmarkDialog(
     }
 
     val suggestedFolders = remember(existingFolders) {
-        (listOf("Mobile Bookmarks", "Reading List", "Work", "Dev & Docs") + existingFolders)
+        (listOf("Mobile Bookmarks", "阅读列表", "工作", "Dev & Docs") + existingFolders)
             .map { it.trim() }
             .filter { it.isNotBlank() }
             .distinct()
@@ -431,13 +431,13 @@ private fun EditBookmarkDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Edit Bookmark", fontWeight = FontWeight.Bold) },
+        title = { Text("编辑书签", fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title") },
+                    label = { Text("标题") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -445,7 +445,7 @@ private fun EditBookmarkDialog(
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("URL") },
+                    label = { Text("网址") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -453,7 +453,7 @@ private fun EditBookmarkDialog(
                 OutlinedTextField(
                     value = folder,
                     onValueChange = { folder = it },
-                    label = { Text("Folder") },
+                    label = { Text("文件夹") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -488,12 +488,12 @@ private fun EditBookmarkDialog(
                 },
                 enabled = url.isNotBlank()
             ) {
-                Text("Save")
+                Text("保存")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
