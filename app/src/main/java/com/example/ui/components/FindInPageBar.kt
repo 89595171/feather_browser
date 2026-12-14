@@ -65,7 +65,7 @@ fun FindInPageBar(
                     onValueChange = onQueryChange,
                     placeholder = {
                         Text(
-                            text = "Find in page…",
+                            text = "在页面中查找…",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                         )
@@ -88,7 +88,7 @@ fun FindInPageBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Clear search query",
+                                    contentDescription = "清除搜索内容",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -157,7 +157,7 @@ fun FindInPageBar(
                 ) {
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowUp,
-                        contentDescription = "Previous match",
+                        contentDescription = "上一个匹配项",
                         tint = if (matchTotal > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                         modifier = Modifier.size(24.dp)
                     )
@@ -173,7 +173,7 @@ fun FindInPageBar(
                 ) {
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = "Next match",
+                        contentDescription = "下一个匹配项",
                         tint = if (matchTotal > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                         modifier = Modifier.size(24.dp)
                     )
@@ -191,7 +191,7 @@ fun FindInPageBar(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Close find in page",
+                        contentDescription = "关闭页内查找",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
