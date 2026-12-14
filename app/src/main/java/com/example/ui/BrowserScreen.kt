@@ -104,7 +104,7 @@ fun BrowserScreen(
         @Suppress("DEPRECATION")
         val confirmIntent = keyguard.createConfirmDeviceCredentialIntent(
             "Unlock ${target.displayName}",
-            "Authenticate with your device PIN, pattern, or biometric to open this isolated profile."
+            "请使用设备 PIN 码、图案或生物识别验证，以打开此独立配置文件。"
         )
         if (confirmIntent != null) {
             try {
@@ -382,7 +382,7 @@ fun BrowserScreen(
                         id = activeTabId,
                         profileId = activeTabProfileId ?: "default",
                         url = activeTabUrl ?: "",
-                        title = activeTabTitle ?: "New Tab",
+                        title = activeTabTitle ?: "新建标签页",
                         isDesktopMode = activeTabIsDesktop ?: false,
                         isPrivate = activeTabIsPrivate ?: false
                     )
@@ -588,7 +588,7 @@ fun BrowserScreen(
             }
             BookmarksScreen(
                 bookmarks = bookmarks,
-                profileName = currentProfile?.displayName ?: "Personal",
+                profileName = currentProfile?.displayName ?: "个人",
                 onNavigate = {
                     viewModel.navigateTo(it)
                     viewModel.dismissSheet()
@@ -596,11 +596,11 @@ fun BrowserScreen(
                 onDeleteBookmark = { viewModel.deleteBookmark(it) },
                 onUpdateBookmark = { viewModel.updateBookmark(it) },
                 onExportBookmarks = {
-                    viewModel.exportBookmarksHtml(currentProfile?.displayName ?: "Feather")
+                    viewModel.exportBookmarksHtml(currentProfile?.displayName ?: "Feather 浏览器")
                 },
                 onImportBookmarks = { content ->
                     viewModel.importBookmarks(content) { count ->
-                        Toast.makeText(context, "Imported $count bookmarks successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "成功导入 $count 个书签", Toast.LENGTH_SHORT).show()
                     }
                 },
                 onDismiss = { viewModel.dismissSheet() },
@@ -618,7 +618,7 @@ fun BrowserScreen(
             }
             HistoryScreen(
                 history = history,
-                profileName = currentProfile?.displayName ?: "Personal",
+                profileName = currentProfile?.displayName ?: "个人",
                 onNavigate = {
                     viewModel.navigateTo(it)
                     viewModel.dismissSheet()
@@ -706,7 +706,7 @@ fun BrowserScreen(
             },
             onOpenInBackground = { url ->
                 viewModel.openLinkInNewTab(url = url, openInBackground = true)
-                android.widget.Toast.makeText(context, "Opened in background tab", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, "已在后台标签页中打开", android.widget.Toast.LENGTH_SHORT).show()
             },
             onOpenInPrivateTab = { url ->
                 viewModel.openLinkInNewTab(url = url, openInBackground = false, isPrivate = true)
@@ -714,13 +714,13 @@ fun BrowserScreen(
             onCopyLinkAddress = { url ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("URL", cleanUrl))
-                android.widget.Toast.makeText(context, "Link address copied", android.widget.Toast.LENGTH_SHORT).show()
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("网址", cleanUrl))
+                android.widget.Toast.makeText(context, "链接地址已复制", android.widget.Toast.LENGTH_SHORT).show()
             },
             onCopyLinkText = { text ->
                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link Text", text))
-                android.widget.Toast.makeText(context, "Link text copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, "链接文字已复制", android.widget.Toast.LENGTH_SHORT).show()
             },
             onShareLink = { url ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
@@ -728,7 +728,7 @@ fun BrowserScreen(
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_TEXT, cleanUrl)
                 }
-                context.startActivity(android.content.Intent.createChooser(shareIntent, "Share link"))
+                context.startActivity(android.content.Intent.createChooser(shareIntent, "分享链接"))
             },
             onShowQrCode = { url, title ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
@@ -749,7 +749,7 @@ fun BrowserScreen(
             onCopyImageAddress = { imageUrl ->
                 val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Image URL", imageUrl))
-                android.widget.Toast.makeText(context, "Image address copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, "图片地址已复制", android.widget.Toast.LENGTH_SHORT).show()
             },
             onShareImage = { imageUrl ->
                 val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
@@ -815,7 +815,7 @@ fun BrowserScreen(
 
     if (showClearDataDialog) {
         ClearBrowsingDataDialog(
-            activeProfileName = currentProfile?.displayName ?: "Active Profile",
+            activeProfileName = currentProfile?.displayName ?: "当前配置文件",
             onConfirm = { history, cookies, cache, siteData, downloads, currentProfileOnly ->
                 viewModel.executeClearData(history, cookies, cache, siteData, downloads, currentProfileOnly)
                 showClearDataDialog = false
