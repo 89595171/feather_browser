@@ -124,7 +124,7 @@ fun ReaderModeSheet(
     fun startSpeaking() {
         val engine = ttsEngine
         if (!isTtsReady || engine == null) {
-            Toast.makeText(context, "Text-to-Speech engine is initializing or unavailable", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "语音引擎正在初始化或暂不可用", Toast.LENGTH_SHORT).show()
             return
         }
         if (speechChunks.isEmpty()) return
@@ -139,7 +139,7 @@ fun ReaderModeSheet(
             isSpeaking = true
         } catch (e: Throwable) {
             isSpeaking = false
-            Toast.makeText(context, "Unable to read aloud on this device", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "此设备无法朗读", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -190,7 +190,7 @@ fun ReaderModeSheet(
                         IconButton(onClick = onDismiss, modifier = Modifier.testTag("reader_back_button")) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Exit Reader Mode",
+                                contentDescription = "退出阅读模式",
                                 tint = textColor
                             )
                         }
@@ -251,7 +251,7 @@ fun ReaderModeSheet(
                         ) {
                             Icon(
                                 imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = if (isSpeaking) "Stop Read Aloud" else "Listen to Article",
+                                contentDescription = if (isSpeaking) "停止朗读" else "朗读文章",
                                 tint = if (isSpeaking) MaterialTheme.colorScheme.primary else textColor
                             )
                         }
@@ -263,7 +263,7 @@ fun ReaderModeSheet(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FormatSize,
-                                contentDescription = "Typography & Appearance",
+                                contentDescription = "排版与外观",
                                 tint = if (showAppearanceControls) MaterialTheme.colorScheme.primary else textColor
                             )
                         }
@@ -274,13 +274,13 @@ fun ReaderModeSheet(
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                                 val clip = ClipData.newPlainText("Article Text", "${article?.title}\n\n${article?.contentText}")
                                 clipboard?.setPrimaryClip(clip)
-                                Toast.makeText(context, "Article copied to clipboard", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "文章已复制到剪贴板", Toast.LENGTH_SHORT).show()
                             },
                             modifier = Modifier.testTag("reader_copy_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ContentCopy,
-                                contentDescription = "Copy Text",
+                                contentDescription = "复制文本",
                                 tint = textColor
                             )
                         }
