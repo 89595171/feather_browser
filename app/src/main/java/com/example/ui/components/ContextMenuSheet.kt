@@ -131,7 +131,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.OpenInNew,
-                    title = "Open in new tab",
+                    title = "在新标签页中打开",
                     testTag = "context_menu_open_new_tab",
                     onClick = {
                         onDismiss()
@@ -141,7 +141,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Tab,
-                    title = "Open in background tab",
+                    title = "在后台标签页中打开",
                     testTag = "context_menu_open_background_tab",
                     onClick = {
                         onDismiss()
@@ -151,7 +151,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.VisibilityOff,
-                    title = "Open in new private tab",
+                    title = "在无痕标签页中打开",
                     testTag = "context_menu_open_private_tab",
                     onClick = {
                         onDismiss()
@@ -161,7 +161,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.ContentCopy,
-                    title = "Copy link address",
+                    title = "复制链接地址",
                     testTag = "context_menu_copy_link_address",
                     onClick = {
                         onDismiss()
@@ -183,7 +183,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Share,
-                    title = "Share link",
+                    title = "分享链接",
                     testTag = "context_menu_share_link",
                     onClick = {
                         onDismiss()
@@ -194,7 +194,7 @@ fun ContextMenuSheet(
                 if (onShowQrCode != null) {
                     ContextMenuActionItem(
                         icon = Icons.Outlined.QrCode2,
-                        title = "Show QR code for link",
+                        title = "显示链接二维码",
                         testTag = "context_menu_qr_link",
                         onClick = {
                             onDismiss()
@@ -223,7 +223,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Image,
-                    title = "Open image in new tab",
+                    title = "在新标签页中打开图片",
                     testTag = "context_menu_open_image",
                     onClick = {
                         onDismiss()
@@ -233,7 +233,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Download,
-                    title = "Download image",
+                    title = "下载图片",
                     testTag = "context_menu_download_image",
                     onClick = {
                         onDismiss()
@@ -243,7 +243,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Link,
-                    title = "Copy image address",
+                    title = "复制图片地址",
                     testTag = "context_menu_copy_image_address",
                     onClick = {
                         onDismiss()
@@ -253,7 +253,7 @@ fun ContextMenuSheet(
 
                 ContextMenuActionItem(
                     icon = Icons.Outlined.Share,
-                    title = "Share image link",
+                    title = "分享图片链接",
                     testTag = "context_menu_share_image",
                     onClick = {
                         onDismiss()
