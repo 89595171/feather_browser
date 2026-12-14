@@ -116,7 +116,7 @@ fun NewTabPage(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_feather_logo),
-                contentDescription = "Feather Logo",
+                contentDescription = "Feather 图标",
                 tint = Color.Unspecified,
                 modifier = Modifier.size(if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 58.dp else 52.dp)
             )
@@ -125,14 +125,14 @@ fun NewTabPage(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = if (isPrivateMode) "Feather Private" else "Feather Browser",
+            text = if (isPrivateMode) "Feather Private" else "Feather 浏览器",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
 
         Text(
-            text = if (isPrivateMode) "Isolated session • Zero history saved" else if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) "Clean • Lightweight • Fast" else "Lightweight • Isolated Profiles • Tracker-Free",
+            text = if (isPrivateMode) "独立会话 · 不保存浏览记录" else if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) "简洁 · 轻量 · 快速" else "轻量 · 独立配置文件 · 拦截跟踪器",
             fontSize = 12.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp)
@@ -161,7 +161,7 @@ fun NewTabPage(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isPrivateMode) "Private Mode" else (currentProfile?.displayName ?: "Personal Profile"),
+                    text = if (isPrivateMode) "无痕模式" else (currentProfile?.displayName ?: "个人配置文件"),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = profileColor
@@ -169,7 +169,7 @@ fun NewTabPage(
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
                     imageVector = Icons.Default.SwapHoriz,
-                    contentDescription = "Switch Profile",
+                    contentDescription = "切换配置文件",
                     tint = profileColor.copy(alpha = 0.7f),
                     modifier = Modifier.size(14.dp)
                 )
@@ -185,7 +185,7 @@ fun NewTabPage(
         ) {
             BentoQuickActionItem(
                 icon = Icons.Default.Shield,
-                label = "Shield",
+                label = "防护",
                 accentColor = MaterialTheme.colorScheme.primary,
                 onClick = onOpenPrivacyShield,
                 modifier = Modifier.weight(1f)
@@ -193,7 +193,7 @@ fun NewTabPage(
             if (onOpenBookmarks != null) {
                 BentoQuickActionItem(
                     icon = Icons.Default.Bookmark,
-                    label = "Bookmarks",
+                    label = "书签",
                     accentColor = Color(0xFFF59E0B),
                     onClick = onOpenBookmarks,
                     modifier = Modifier.weight(1f)
@@ -202,7 +202,7 @@ fun NewTabPage(
             if (onOpenHistory != null) {
                 BentoQuickActionItem(
                     icon = Icons.Default.History,
-                    label = "History",
+                    label = "历史记录",
                     accentColor = Color(0xFF8B5CF6),
                     onClick = onOpenHistory,
                     modifier = Modifier.weight(1f)
@@ -211,7 +211,7 @@ fun NewTabPage(
             if (onOpenDownloads != null) {
                 BentoQuickActionItem(
                     icon = Icons.Default.Download,
-                    label = "Downloads",
+                    label = "下载",
                     accentColor = Color(0xFF10B981),
                     onClick = onOpenDownloads,
                     modifier = Modifier.weight(1f)
@@ -253,13 +253,13 @@ fun NewTabPage(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Add Shortcut",
+                    contentDescription = "添加快捷方式",
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Add",
+                    text = "添加",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
@@ -364,7 +364,7 @@ fun NewTabPage(
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             imageVector = Icons.Default.Add,
-                                            contentDescription = "Add",
+                                            contentDescription = "添加",
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(20.dp)
                                         )
@@ -372,7 +372,7 @@ fun NewTabPage(
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
-                                    text = "Add",
+                                    text = "添加",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -496,21 +496,21 @@ fun AddEditShortcutDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(if (isEditing) "Edit Quick Shortcut" else "Add Quick Shortcut")
+            Text(if (isEditing) "编辑快捷方式" else "添加快捷方式")
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title / Name") },
+                    label = { Text("标题 / 名称") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("URL (e.g. google.com)") },
+                    label = { Text("网址（例如 google.com）") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -525,7 +525,7 @@ fun AddEditShortcutDialog(
                 },
                 enabled = url.isNotBlank()
             ) {
-                Text(if (isEditing) "Save" else "Add")
+                Text(if (isEditing) "保存" else "添加")
             }
         },
         dismissButton = {
@@ -535,11 +535,11 @@ fun AddEditShortcutDialog(
                         onClick = onDelete,
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                     ) {
-                        Text("Delete")
+                        Text("删除")
                     }
                 }
                 TextButton(onClick = onDismiss) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         }
