@@ -336,7 +336,7 @@ fun SettingsScreen(
                         }
                         if (pageTextZoom != 100) {
                             TextButton(onClick = { onPageTextZoomChange(100) }) {
-                                Text("Reset", fontSize = 12.sp)
+                                Text("重置", fontSize = 12.sp)
                             }
                         }
                     }
