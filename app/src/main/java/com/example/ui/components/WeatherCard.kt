@@ -69,7 +69,7 @@ fun WeatherCard(
                         )
                     } else {
                         WeatherErrorView(
-                            message = "Weather unavailable offline",
+                            message = "离线状态下天气不可用",
                             onRetry = onRefresh
                         )
                     }
@@ -161,7 +161,7 @@ private fun WeatherSuccessView(
             ) {
                 Icon(
                     imageVector = Icons.Default.LocationOn,
-                    contentDescription = "Location",
+                    contentDescription = "位置",
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(15.dp)
                 )
@@ -181,7 +181,7 @@ private fun WeatherSuccessView(
             ) {
                 Icon(
                     imageVector = Icons.Default.Refresh,
-                    contentDescription = "Refresh weather",
+                    contentDescription = "刷新天气",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     modifier = Modifier.size(15.dp)
                 )
@@ -236,21 +236,21 @@ private fun WeatherSuccessView(
             Column(horizontalAlignment = Alignment.End) {
                 if (feelsLikeDisplay != null) {
                     Text(
-                        text = "Feels like $feelsLikeDisplay",
+                        text = "体感温度 $feelsLikeDisplay",
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 if (weather.humidityPercent != null) {
                     Text(
-                        text = "Humidity ${weather.humidityPercent}%",
+                        text = "湿度 ${weather.humidityPercent}%",
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 if (weather.windSpeedKmh != null) {
                     Text(
-                        text = "Wind ${weather.windSpeedKmh.roundToInt()} km/h",
+                        text = "风速 ${weather.windSpeedKmh.roundToInt()} 公里/小时",
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -266,7 +266,7 @@ private fun WeatherSuccessView(
             ) {
                 Icon(
                     imageVector = Icons.Default.CloudOff,
-                    contentDescription = "Cached",
+                    contentDescription = "已缓存",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     modifier = Modifier.size(12.dp)
                 )
@@ -306,7 +306,7 @@ private fun WeatherErrorView(
             Spacer(modifier = Modifier.width(10.dp))
             Column {
                 Text(
-                    text = "Weather unavailable",
+                    text = "天气不可用",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -323,7 +323,7 @@ private fun WeatherErrorView(
             onClick = onRetry,
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
         ) {
-            Text("Retry", fontSize = 12.sp)
+            Text("重试", fontSize = 12.sp)
         }
     }
 }
