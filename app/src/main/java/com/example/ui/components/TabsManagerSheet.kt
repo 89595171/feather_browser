@@ -257,7 +257,7 @@ fun TabsManagerScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Restore,
-                                contentDescription = "Reopen Closed Tab",
+                                contentDescription = "重新打开已关闭的标签页",
                                 tint = profileColor,
                                 modifier = Modifier.size(19.dp)
                             )
@@ -364,7 +364,7 @@ fun TabsManagerScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Reopen Closed Tab", fontSize = 13.sp)
+                                    Text("重新打开已关闭的标签页", fontSize = 13.sp)
                                 }
                             }
                         }
