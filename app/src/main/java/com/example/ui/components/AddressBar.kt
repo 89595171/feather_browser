@@ -218,7 +218,7 @@ fun AddressBar(
                 ) {
                     Icon(
                         imageVector = if (isPrivateMode) Icons.Default.VpnKey else getProfileIcon(currentProfile?.iconName),
-                        contentDescription = "Switch Profile",
+                        contentDescription = "切换配置文件",
                         tint = profileColor,
                         modifier = Modifier.size(20.dp)
                     )
@@ -236,7 +236,7 @@ fun AddressBar(
                         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
                         Icon(
                             imageVector = Icons.Default.Home,
-                            contentDescription = "Home",
+                            contentDescription = "主页",
                             tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(20.dp)
                         )
@@ -301,7 +301,7 @@ fun AddressBar(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
                                         imageVector = if (activeTab.isSecure) Icons.Default.Lock else Icons.Default.LockOpen,
-                                        contentDescription = if (activeTab.isSecure) "Secure HTTPS" else "Insecure HTTP",
+                                        contentDescription = if (activeTab.isSecure) "安全连接（HTTPS）" else "不安全连接（HTTP）",
                                         tint = if (activeTab.isSecure) Color(0xFF10B981) else Color(0xFFEF4444),
                                         modifier = Modifier.size(15.dp)
                                     )
@@ -309,7 +309,7 @@ fun AddressBar(
                                         Spacer(modifier = Modifier.width(3.dp))
                                         Icon(
                                             imageVector = Icons.Default.Shield,
-                                            contentDescription = "Shield Active",
+                                            contentDescription = "防护已启用",
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(13.dp)
                                         )
@@ -327,7 +327,7 @@ fun AddressBar(
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = "搜索",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                 modifier = Modifier.size(18.dp)
                             )
@@ -356,7 +356,7 @@ fun AddressBar(
                             decorationBox = { innerTextField ->
                                 if (inputText.text.isEmpty() && !isEditing) {
                                     Text(
-                                        text = "Search or enter URL",
+                                        text = "搜索或输入网址",
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                         fontSize = 14.sp,
                                         maxLines = 1,
@@ -411,7 +411,7 @@ fun AddressBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Clear,
-                                        contentDescription = "Clear",
+                                        contentDescription = "清除",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -426,7 +426,7 @@ fun AddressBar(
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = "Go",
+                                        contentDescription = "前往",
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -441,7 +441,7 @@ fun AddressBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Stop Loading",
+                                    contentDescription = "停止加载",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -455,7 +455,7 @@ fun AddressBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Reload Page",
+                                    contentDescription = "刷新页面",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -479,7 +479,7 @@ fun AddressBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ChromeReaderMode,
-                                contentDescription = "Reader Mode",
+                                contentDescription = "阅读模式",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(19.dp)
                             )
@@ -496,7 +496,7 @@ fun AddressBar(
                         ) {
                             Icon(
                                 imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                                contentDescription = if (isBookmarked) "Bookmarked" else "Bookmark this page",
+                                contentDescription = if (isBookmarked) "已收藏" else "收藏此页面",
                                 tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -646,7 +646,7 @@ fun AddressBar(
                                         iconTint = MaterialTheme.colorScheme.primary,
                                         text = buildAnnotatedString {
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
-                                            append(if (clipIsUrl) "Paste & Go: " else "Paste & Search: ")
+                                            append(if (clipIsUrl) "粘贴并打开：" else "粘贴并搜索：")
                                             pop()
                                             append(effectiveClip.take(72))
                                         },
@@ -843,7 +843,7 @@ private fun SuggestionRow(
             ) {
                 Icon(
                     imageVector = trailingIcon,
-                    contentDescription = "Insert into search bar",
+                    contentDescription = "插入到搜索框",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                     modifier = Modifier.size(16.dp)
                 )
