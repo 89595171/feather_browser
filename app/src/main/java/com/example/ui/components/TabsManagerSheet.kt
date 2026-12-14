@@ -240,7 +240,7 @@ fun TabsManagerScreen(
                         ) {
                             Icon(
                                 imageVector = if (isSearchVisible) Icons.Filled.SearchOff else Icons.Outlined.Search,
-                                contentDescription = "Filter Open Tabs",
+                                contentDescription = "筛选已打开的标签页",
                                 tint = if (isSearchVisible) profileColor else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -273,7 +273,7 @@ fun TabsManagerScreen(
                     ) {
                         Icon(
                             imageVector = if (isPrivateMode) Icons.Filled.VpnKey else Icons.Outlined.VpnKey,
-                            contentDescription = "Toggle Private Mode",
+                            contentDescription = "切换无痕模式",
                             tint = if (isPrivateMode) Color(0xFF9333EA) else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
@@ -289,7 +289,7 @@ fun TabsManagerScreen(
                             modifier = Modifier.testTag("close_all_tabs_button")
                         ) {
                             Text(
-                                text = "Close All",
+                                text = "全部关闭",
                                 color = MaterialTheme.colorScheme.error,
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Medium
@@ -302,7 +302,7 @@ fun TabsManagerScreen(
                     OutlinedTextField(
                         value = tabSearchQuery,
                         onValueChange = { tabSearchQuery = it },
-                        placeholder = { Text("Filter ${tabs.size} open tabs...", fontSize = 13.sp) },
+                        placeholder = { Text("筛选 ${tabs.size} 个已打开的标签页…", fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
@@ -315,7 +315,7 @@ fun TabsManagerScreen(
                                 IconButton(onClick = { tabSearchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear filter",
+                                        contentDescription = "清除筛选",
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -347,7 +347,7 @@ fun TabsManagerScreen(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = if (tabs.isEmpty()) "No open tabs" else "No open tabs matching \"$tabSearchQuery\"",
+                                text = if (tabs.isEmpty()) "没有打开的标签页" else "No open tabs matching \"$tabSearchQuery\"",
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -418,7 +418,7 @@ fun TabsManagerScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close Tab Manager",
+                                contentDescription = "关闭标签页管理器",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp)
                             )
@@ -437,7 +437,7 @@ fun TabsManagerScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.KeyboardArrowDown,
-                                contentDescription = "Return to Webpage",
+                                contentDescription = "返回网页",
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(26.dp)
                             )
@@ -458,7 +458,7 @@ fun TabsManagerScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Open New Tab",
+                                contentDescription = "打开新标签页",
                                 tint = Color.White,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -472,8 +472,8 @@ fun TabsManagerScreen(
     if (showCloseAllDialog) {
         AlertDialog(
             onDismissRequest = { showCloseAllDialog = false },
-            title = { Text("Close all tabs?") },
-            text = { Text("Are you sure you want to close all open tabs?") },
+            title = { Text("关闭所有标签页？") },
+            text = { Text("确定要关闭所有已打开的标签页吗？") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -482,12 +482,12 @@ fun TabsManagerScreen(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("Close All")
+                    Text("全部关闭")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showCloseAllDialog = false }) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         )
@@ -504,7 +504,7 @@ fun DownsideTabCard(
     isPlayingMedia: Boolean = false
 ) {
     val isHome = tab.url.isBlank() || tab.url == "about:blank"
-    val domain = if (isHome) "Home" else UrlUtils.extractDomain(tab.url)
+    val domain = if (isHome) "主页" else UrlUtils.extractDomain(tab.url)
     val isYouTube = tab.url.contains("youtube.com", ignoreCase = true) || tab.url.contains("youtu.be", ignoreCase = true)
 
     val cardBgColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
@@ -625,7 +625,7 @@ fun DownsideTabCard(
                     if (isPlayingMedia) {
                         Icon(
                             imageVector = Icons.Default.GraphicEq,
-                            contentDescription = "Playing media",
+                            contentDescription = "正在播放媒体",
                             tint = profileColor,
                             modifier = Modifier
                                 .size(15.dp)
@@ -637,7 +637,7 @@ fun DownsideTabCard(
                     // Title
                     Text(
                         text = when {
-                            isHome -> "Home"
+                            isHome -> "主页"
                             tab.title.isNotBlank() -> tab.title
                             else -> domain
                         },
@@ -670,7 +670,7 @@ fun DownsideTabCard(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close Tab",
+                                contentDescription = "关闭标签页",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )
