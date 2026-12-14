@@ -114,13 +114,13 @@ fun SettingsScreen(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
+                                contentDescription = "返回浏览器",
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Settings",
+                            text = "设置",
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -148,11 +148,11 @@ fun SettingsScreen(
             // Section: APPEARANCE & THEME
             item(key = "appearance_section") {
                 GlassySettingsCard(
-                    title = "APPEARANCE & THEME",
+                    title = "外观与主题",
                     icon = Icons.Default.Palette
                 ) {
                     Text(
-                        text = "Theme Mode",
+                        text = "主题模式",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -184,7 +184,7 @@ fun SettingsScreen(
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
-                                                text = if (mode == AppThemeMode.SYSTEM) "System Default" else "Light Theme",
+                                                text = if (mode == AppThemeMode.SYSTEM) "跟随系统" else "浅色主题",
                                                 fontSize = 12.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                             )
@@ -210,7 +210,7 @@ fun SettingsScreen(
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
-                                                text = if (mode == AppThemeMode.DARK) "Dark Theme" else "AMOLED Black",
+                                                text = if (mode == AppThemeMode.DARK) "深色主题" else "AMOLED 纯黑",
                                                 fontSize = 12.sp,
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                             )
@@ -234,7 +234,7 @@ fun SettingsScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Material You Dynamic Colors",
+                                    text = "Material You 动态取色",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -258,7 +258,7 @@ fun SettingsScreen(
                     )
 
                     Text(
-                        text = "Toolbar Position",
+                        text = "工具栏位置",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -323,7 +323,7 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Default Web Page Text Zoom",
+                                text = "网页默认文字缩放",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -355,11 +355,11 @@ fun SettingsScreen(
             // Section: NEW TAB PAGE
             item(key = "new_tab_section") {
                 GlassySettingsCard(
-                    title = "NEW TAB PAGE",
+                    title = "新标签页",
                     icon = Icons.Default.Tab
                 ) {
                     Text(
-                        text = "Layout Style",
+                        text = "布局样式",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -426,7 +426,7 @@ fun SettingsScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Temperature Unit",
+                                    text = "温度单位",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -450,11 +450,11 @@ fun SettingsScreen(
             // Section: SEARCH ENGINE
             item(key = "search_section") {
                 GlassySettingsCard(
-                    title = "SEARCH & GENERAL",
+                    title = "搜索与通用",
                     icon = Icons.Default.Search
                 ) {
                     Text(
-                        text = "Default Search Engine",
+                        text = "默认搜索引擎",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -497,7 +497,7 @@ fun SettingsScreen(
             // Section: MEDIA & BACKGROUND PLAYBACK
             item(key = "media_section") {
                 GlassySettingsCard(
-                    title = "MEDIA & BACKGROUND PLAYBACK",
+                    title = "媒体与后台播放",
                     icon = Icons.Default.PlayCircle
                 ) {
                     Row(
@@ -528,11 +528,11 @@ fun SettingsScreen(
             // Section: DOWNLOADS & EXTERNAL TOOLS
             item(key = "downloads_section") {
                 GlassySettingsCard(
-                    title = "DOWNLOADS & EXTERNAL TOOLS",
+                    title = "下载与外部工具",
                     icon = Icons.Default.Download
                 ) {
                     Text(
-                        text = "Download Provider",
+                        text = "下载方式",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -588,7 +588,7 @@ fun SettingsScreen(
             // Section: PRIVACY & SECURITY
             item(key = "privacy_section") {
                 GlassySettingsCard(
-                    title = "PRIVACY & SECURITY",
+                    title = "隐私与安全",
                     icon = Icons.Default.Shield
                 ) {
                     // Ad & Tracker Blocker
@@ -598,7 +598,7 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Ad & Tracker Blocker",
+                                text = "广告与跟踪器拦截",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -627,7 +627,7 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Block 3rd-Party Cookies",
+                                text = "拦截第三方 Cookie",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -656,7 +656,7 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Strip Link Tracking Parameters",
+                            text = "清除链接跟踪参数",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -685,7 +685,7 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Global Privacy Control (GPC) & DNT",
+                            text = "全局隐私控制（GPC）与禁止追踪（DNT）",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -714,7 +714,7 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Hide Cookie Consent Popups",
+                            text = "隐藏 Cookie 同意弹窗",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -738,7 +738,7 @@ fun SettingsScreen(
 
                 // HTTPS Enforcement
                     Text(
-                        text = "HTTPS Enforcement",
+                        text = "强制 HTTPS",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface
@@ -749,8 +749,8 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         listOf(
-                            HttpsMode.PREFER_HTTPS to "Prefer HTTPS",
-                            HttpsMode.HTTPS_ONLY to "HTTPS Only",
+                            HttpsMode.PREFER_HTTPS to "优先使用 HTTPS",
+                            HttpsMode.HTTPS_ONLY to "仅使用 HTTPS",
                             HttpsMode.NORMAL to "Standard"
                         ).forEach { (mode, label) ->
                             val isSelected = httpsMode == mode
@@ -796,7 +796,7 @@ fun SettingsScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Clear Browsing Data & Cache", fontWeight = FontWeight.Medium)
+                        Text("清除浏览数据和缓存", fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -804,11 +804,11 @@ fun SettingsScreen(
             // Section: ABOUT & ENGINE
             item(key = "about_section") {
                 GlassySettingsCard(
-                    title = "ABOUT & ENGINE",
+                    title = "关于与浏览器引擎",
                     icon = Icons.Default.Info
                 ) {
                     Text(
-                        text = "Feather Browser",
+                        text = "Feather 浏览器",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -872,7 +872,7 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "About Developer & Source Code",
+                                    text = "开发者与源代码",
                                     fontSize = 13.5.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -885,7 +885,7 @@ fun SettingsScreen(
                             }
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = "Open GitHub Repository",
+                                contentDescription = "打开 GitHub 仓库",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -956,7 +956,7 @@ private fun GlassySettingsCard(
 
 @Composable
 fun ClearBrowsingDataDialog(
-    activeProfileName: String = "Active Profile",
+    activeProfileName: String = "当前配置文件",
     onConfirm: (
         clearHistory: Boolean,
         clearCookies: Boolean,
@@ -976,7 +976,7 @@ fun ClearBrowsingDataDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Browsing Data", fontWeight = FontWeight.Bold) },
+        title = { Text("清除浏览数据", fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Text(
@@ -999,7 +999,7 @@ fun ClearBrowsingDataDialog(
                     FilterChip(
                         selected = !currentProfileOnly,
                         onClick = { currentProfileOnly = false },
-                        label = { Text("All Profiles", fontSize = 12.sp) },
+                        label = { Text("所有配置文件", fontSize = 12.sp) },
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -1020,7 +1020,7 @@ fun ClearBrowsingDataDialog(
                 ) {
                     Checkbox(checked = clearHistory, onCheckedChange = { clearHistory = it })
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Browsing History", fontSize = 14.sp)
+                    Text("浏览历史", fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1042,7 +1042,7 @@ fun ClearBrowsingDataDialog(
                         }
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Cookies & Site Storage", fontSize = 14.sp)
+                    Text("Cookie 和网站存储", fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1054,7 +1054,7 @@ fun ClearBrowsingDataDialog(
                 ) {
                     Checkbox(checked = clearCache, onCheckedChange = { clearCache = it })
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Cached Images & Files", fontSize = 14.sp)
+                    Text("缓存的图片和文件", fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1066,7 +1066,7 @@ fun ClearBrowsingDataDialog(
                 ) {
                     Checkbox(checked = clearDownloads, onCheckedChange = { clearDownloads = it })
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Downloads & Offline Archives", fontSize = 14.sp)
+                    Text("下载内容和离线存档", fontSize = 14.sp)
                 }
             }
         },
@@ -1084,12 +1084,12 @@ fun ClearBrowsingDataDialog(
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
-                Text("Clear Data")
+                Text("清除数据")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )
